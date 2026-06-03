@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prode Mundial 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════ SPLASH ══════ -->
+<div id="splash" class="splash">
+  <div class="splash-inner">
+    <div class="splash-globe">🌍</div>
+    <h1 class="splash-title">PRODE<br>MUNDIAL<br>2026</h1>
+    <p class="splash-hosts">🇺🇸 USA · 🇨🇦 Canadá · 🇲🇽 México</p>
+    <p class="splash-dates">11 Jun – 19 Jul 2026 · 48 equipos · 104 partidos</p>
+    <button class="splash-enter" id="splash-enter">ENTRAR AL PRODE ⚽</button>
+  </div>
+  <div class="splash-bg-text" aria-hidden="true">MUNDIAL 2026</div>
+</div>
+
+<!-- ══════ LOGIN ══════ -->
+<div id="login-view" class="view hidden">
+  <div class="login-wrap">
+    <div class="login-box">
+      <div class="login-logo">⚽</div>
+      <h2 class="login-title">PRODE MUNDIAL 2026</h2>
+      <p class="login-org">Organizado por <strong>Andrés Simón</strong></p>
+
+      <div class="login-section-label">Seleccioná un torneo</div>
+      <div id="tournament-list" class="tournament-list"></div>
+      <button class="btn-outline" id="btn-new-tournament">+ Crear nuevo torneo</button>
+
+      <div id="new-tournament-form" class="new-form hidden">
+        <input type="text" id="tournament-name-inp" class="inp" placeholder="Nombre del torneo (ej: La Oficina 2026)">
+        <button class="btn-primary" id="btn-create-tournament">Crear torneo</button>
+      </div>
+
+      <div id="user-panel" class="user-panel hidden">
+        <div class="login-section-label" id="user-panel-label">¿Quién sos?</div>
+        <div id="user-grid" class="user-grid"></div>
+        <button class="btn-outline" id="btn-add-user">+ Unirme al torneo</button>
+        <div id="new-user-form" class="new-form hidden">
+          <input type="text" id="new-name-inp" class="inp" placeholder="Tu nombre completo">
+          <button class="btn-primary" id="btn-create-user">Unirme</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ APP ══════ -->
+<div id="app-view" class="view hidden">
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-left">
+      <button class="btn-back" id="btn-back-login" title="Volver">←</button>
+      <div class="header-brand">
+        <span class="brand-icon">⚽</span>
+        <div>
+          <div class="brand-name">MUNDIAL 2026</div>
+          <div class="brand-tournament" id="header-tournament-name"></div>
+        </div>
+      </div>
+    </div>
+    <div class="header-user">
+      <div class="user-chip">
+        <div class="user-chip-av" id="header-avatar"></div>
+        <span id="header-username"></span>
+      </div>
+      <button class="btn-icon" id="btn-logout" title="Salir">✕</button>
+    </div>
+  </header>
+
+  <!-- NAV TABS -->
+  <nav class="app-nav" id="app-nav">
+    <button class="nav-tab active" data-tab="prode">Mi Prode</button>
+    <button class="nav-tab" data-tab="bracket">Bracket</button>
+    <button class="nav-tab" data-tab="tabla">Tabla</button>
+    <button class="nav-tab" data-tab="resultados" id="tab-resultados">Resultados Reales</button>
+  </nav>
+
+  <!-- CONTENT -->
+  <main class="app-main" id="app-main">
+
+    <!-- ── TAB: MI PRODE ── -->
+    <section class="tab-section" id="tab-prode">
+      <div id="prode-locked-banner" class="locked-banner hidden">
+        🔒 Tu prode está <strong>bloqueado y enviado</strong>. ¡Buena suerte!
+      </div>
+
+      <!-- GRUPOS -->
+      <div class="section-head">
+        <h2 class="section-title">FASE DE GRUPOS</h2>
+        <p class="section-desc">Pronosticá el marcador exacto de cada partido</p>
+        <div class="progress-wrap">
+          <div class="progress-track"><div class="progress-bar" id="prode-progress"></div></div>
+          <span class="progress-label" id="prode-progress-label">0%</span>
+        </div>
+      </div>
+      <div class="groups-grid" id="groups-grid"></div>
+
+      <!-- ELIMINATORIAS -->
+      <div class="section-head">
+        <h2 class="section-title">FASE ELIMINATORIA</h2>
+        <p class="section-desc">Ingresá los equipos clasificados y resultados</p>
+      </div>
+      <div id="knockout-prode"></div>
+
+      <!-- ESPECIALES -->
+      <div class="section-head">
+        <h2 class="section-title">PRONÓSTICOS ESPECIALES</h2>
+        <p class="section-desc">Puntos bonus</p>
+      </div>
+      <div class="specials-grid" id="specials-grid"></div>
+    </section>
+
+    <!-- ── TAB: BRACKET ── -->
+    <section class="tab-section hidden" id="tab-bracket">
+      <div class="section-head">
+        <h2 class="section-title">BRACKET ELIMINATORIO</h2>
+        <p class="section-desc">Se completa automáticamente con los clasificados de grupos</p>
+      </div>
+      <div id="bracket-view"></div>
+    </section>
+
+    <!-- ── TAB: TABLA ── -->
+    <section class="tab-section hidden" id="tab-tabla">
+      <div class="section-head">
+        <h2 class="section-title">TABLA GENERAL</h2>
+        <p class="section-desc">Posiciones del torneo de prode</p>
+      </div>
+      <div id="tabla-view"></div>
+    </section>
+
+    <!-- ── TAB: RESULTADOS REALES (admin) ── -->
+    <section class="tab-section hidden" id="tab-resultados">
+      <div class="admin-banner">⚙ Panel del Organizador — cargá los resultados reales</div>
+
+      <div class="section-head">
+        <h2 class="section-title">FASE DE GRUPOS</h2>
+        <p class="section-desc">A medida que cargás resultados, el bracket de 16vos se completa automáticamente</p>
+      </div>
+      <div class="groups-grid" id="real-groups-grid"></div>
+
+      <div class="section-head">
+        <h2 class="section-title">FASE ELIMINATORIA</h2>
+      </div>
+      <div id="real-knockout"></div>
+
+      <div class="section-head">
+        <h2 class="section-title">ESPECIALES</h2>
+      </div>
+      <div class="specials-grid" id="real-specials-grid"></div>
+
+      <div class="save-row">
+        <button class="btn-primary big" id="btn-save-real">💾 Guardar resultados reales</button>
+        <button class="btn-secondary big" id="btn-recalc">🔄 Recalcular puntos</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM SAVE BAR -->
+  <div class="save-bar" id="save-bar">
+    <div class="save-info">
+      <span class="save-status" id="save-status">Sin cambios</span>
+      <div class="mini-progress"><div class="mini-progress-fill" id="mini-progress-fill"></div></div>
+    </div>
+    <div class="save-actions">
+      <button class="btn-save" id="btn-save-prode">💾 Guardar</button>
+      <button class="btn-lock" id="btn-lock-prode">🔒 Enviar y Bloquear</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- MODAL CONFIRM -->
+<div class="modal-overlay hidden" id="modal-overlay">
+  <div class="modal-box">
+    <p class="modal-msg" id="modal-msg"></p>
+    <div class="modal-actions">
+      <button class="btn-outline" id="modal-cancel">Cancelar</button>
+      <button class="btn-primary" id="modal-confirm">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
